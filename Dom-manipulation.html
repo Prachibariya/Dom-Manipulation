@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Palindrome & Color Changer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #f4f4f4;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 12px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      color: white;
+    }
+    #checkBtn { background-color: #3d789f; }
+    #checkBtn:hover { background-color: #233e51; }
+    #colorBtn { background-color: #2ecc71; }
+    #colorBtn:hover { background-color: #153f26; }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Palindrome Check & Random Color Change </h2>
+
+  <input type="text" id="textInput" placeholder="Enter text">
+  <button id="checkBtn" onclick="checkPalindrome()">Check Palindrome</button>
+  <p id="result"></p>
+
+  <button id="colorBtn" onclick="changeColor()">Change Background Color</button>
+
+  <script>
+    // Function to check palindrome
+    function checkPalindrome() {
+      let text = document.getElementById("textInput").value.trim().toLowerCase();
+      let reversed = text.split("").reverse().join("");
+      let result = (text !== "" && text === reversed) 
+        ? "✅ Yes, it's a Palindrome!" 
+        : "❌ Not a Palindrome!";
+      document.getElementById("result").textContent = result;
+    }
+
+    // Function to change background color randomly
+    function changeColor() {
+      let colors = ["#e74c3c", "#8e44ad", "#3498db", "#16a085", "#f39c12", "#2c3e50"];
+      let randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.backgroundColor = randomColor;
+    }
+  </script>
+</body>
+</html>
